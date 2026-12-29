@@ -14,3 +14,6 @@ export const cookAll=async(p,stop=()=>false)=>{for(let i=0;i<250;i++){if(await b
 export const jump=async(p,t)=>{await p.clock.setFixedTime(at(t));await p.reload()};
 export{expect};
 export const already=async p=>{await tap(p,'overview');await tap(p,'askcooked');await tap(p,'cooked');await tap(p,'closecook')};
+// Opens a person, runs the changes and saves. id 'new' adds someone.
+export const person=async(p,id,f)=>{await tap(p,'person',id);await f?.();await tap(p,'psave')};
+export const two=async p=>{await person(p,'p1',async()=>{await p.fill('#pname','Robin');await tap(p,'ps','goal|lose');await tap(p,'pkcal')});await person(p,'new',()=>p.fill('#pname','Sam'));await tap(p,'setup');await expect(p.locator('.prog1')).toHaveCount(2)};

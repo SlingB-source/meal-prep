@@ -94,3 +94,29 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg)}dialog:focus{out
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:350px){h1{font-size:31px}.shelf{grid-template-columns:repeat(2,1fr)}.wk button{font-size:15px}}
+
+.av{width:42px;height:42px;border-radius:50%;background:var(--wash);display:grid;place-items:center;font-size:29px;flex:none}
+.prog1{gap:12px}.num.mid{font-size:26px}.kc i{background:var(--l)}.kc i.plan{background:repeating-linear-gradient(120deg,color-mix(in srgb,var(--l) 45%,transparent) 0 8px,transparent 8px 16px)}.prog1 .meter{height:20px;margin-top:6px}
+.inl{min-height:44px;padding:4px 6px;text-decoration:underline}
+.meals .each{display:flex;gap:8px;flex-wrap:wrap}.meals .duo{align-items:start}.meals .duo .each{grid-column:1/-1}.duo .each button{flex:1 1 90px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding-inline:8px}.each .ic{font-size:24px}
+.pp{display:inline-flex;align-items:center;gap:7px}.pp .ic{font-size:24px}
+.votes{display:grid}.votes li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:2px solid var(--line)}.votes li:first-child{border:0}.votes .mini .ic{font-size:24px}.votes button[aria-pressed=true]{background:var(--ink)}
+.team{background:light-dark(#ffe0ea,#4a2437);color:var(--ink)}.team button{background:var(--ink);color:var(--bg)}.team .quiet{background:none;color:var(--ink)}
+.quests{display:grid;gap:14px}.quests li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}.qi{font-size:36px}.quests .ok p{color:var(--soft)}.thin{height:12px!important}
+.door{width:100%;display:grid;gap:4px;justify-items:center;background:light-dark(#f3f9fb,#22454f);border:2px solid light-dark(#cfe2e8,#35606d);border-radius:20px;padding:12px;font-weight:400}.mags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;font-size:36px;min-height:36px;align-items:center}.mags .ic{filter:drop-shadow(0 2px 1px rgba(10,40,50,.3))}
+.maglist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.maglist li{background:var(--card);border-radius:20px;padding:14px;text-align:center;display:grid;gap:4px;justify-items:center;align-content:start}.maglist span{font-size:52px}.maglist .off .ic{filter:grayscale(1);opacity:.35}
+.lk{display:flex;gap:4px;font-size:22px}
+.swipe{background:var(--card);border-radius:28px;padding:26px 18px;display:grid;gap:8px;justify-items:center;text-align:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.swipe .ic{font-size:120px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.yn button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:56px;font-size:19px}.yn .ic{font-size:28px}
+.hitmsg{background:var(--yolk);color:#3a2a00;border-radius:16px;padding:12px 16px;font-weight:700;text-align:center;animation:up .35s cubic-bezier(.2,1.6,.4,1)}.mlist{display:grid;gap:8px}.mlist li{display:flex;gap:10px;align-items:center}.mlist .ic{font-size:28px}
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.faces button{padding:4px;font-size:32px;display:grid;place-items:center;min-height:48px}.faces button[aria-pressed=true]{background:var(--ink)}
+input[type=number],input:not([type]){width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:9px 14px;font-size:17px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}.three .lab,.two .lab{display:block}
+.err,.cmsg{color:var(--red);font-weight:700}.err:empty,.cmsg:empty{display:none}
+.calc{background:var(--bg);border-radius:20px;padding:16px;display:grid;gap:14px}
+.split{display:grid;gap:8px;margin:12px 0;font-size:19px}.split>span{display:flex;gap:10px;align-items:center}.split .ic{font-size:32px;flex:none}
+.weigh{background:var(--wash);border-radius:18px;padding:14px;display:grid;gap:8px}
+.tiny{font-size:12px}
+.code{font:700 20px/1.4 ui-monospace,Menlo,monospace;background:var(--wash);border-radius:14px;padding:12px;text-align:center;overflow-wrap:anywhere}
+.nb{white-space:nowrap}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}.three input{padding:9px 8px}
