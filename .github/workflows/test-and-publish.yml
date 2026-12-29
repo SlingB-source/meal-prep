@@ -1,0 +1,44 @@
+name: Test and publish
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {project: iphone, browser: webkit}
+          - {project: iphone-se, browser: webkit}
+          - {project: android, browser: chromium}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npm run unit
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with: {name: "report-${{ matrix.project }}", path: playwright-report}
+  publish:
+    needs: test
+    # GitHub Pages needs a public repository.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    environment: {name: github-pages, url: "${{ steps.pages.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/reminders.mjs app/remind && sed -i "s/VERSION='dev'/VERSION='$GITHUB_SHA'/" app/sw.js && grep -q "$GITHUB_SHA" app/sw.js
+      - uses: actions/upload-pages-artifact@v5
+        with: {path: app, name: "github-pages-${{ github.run_attempt }}"}
+      - id: pages
+        uses: actions/deploy-pages@v5
+        with: {artifact_name: "github-pages-${{ github.run_attempt }}"}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Big Batch</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';font-src 'self';img-src 'self';connect-src 'self';manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta name="theme-color" content="#bfe6ee" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0f2229" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Big Batch">
+<meta name="description" content="Plans high protein meals and tells you when to cook them.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- big-batch-app -->
+<div id="sprite" aria-hidden="true"></div>
+<main id="main"><p class="boot">Opening the fridge…</p></main>
+<nav id="tabs" aria-label="Main" hidden></nav>
+<dialog id="sheet"></dialog>
+<dialog id="cook" aria-label="Cook mode"></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<canvas id="confetti" aria-hidden="true" hidden></canvas>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup file">
+<script type="module" src="app.js"></script>
+</body>
+</html>

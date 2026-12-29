@@ -1,0 +1,1 @@
+{"name":"meal-prep","private":true,"type":"module","scripts":{"serve":"node tests/serve.js","shots":"node tests/shots.js","icons":"node tests/icons.js","unit":"node --test tests/unit.test.js","test":"node --test tests/unit.test.js && playwright test"},"devDependencies":{"@playwright/test":"1.63.0","axe-core":"4.10.3"}}
